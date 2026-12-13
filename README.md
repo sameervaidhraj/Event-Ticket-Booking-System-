@@ -68,7 +68,7 @@ From the project root:
 python -m pytest -q
 ```
 
-The tests cover registration and login, protected admin routes, unique event codes, invalid and oversubscribed requests, price snapshots, seat inventory, search, ownership, cancellation, event updates, and adding seats. Latest local run: **6 passed**; see [test-report.md](test-report.md). This is a focused kata suite, not a claim of exhaustive coverage.
+The tests cover registration and login, protected admin routes, unique event codes, invalid and oversubscribed requests, price snapshots, seat inventory, search, ownership, cancellation, event updates, adding seats, and safe deletion. Latest local run: **7 passed**; see [test-report.md](test-report.md). This is a focused kata suite, not a claim of exhaustive coverage.
 
 ## Screenshots
 

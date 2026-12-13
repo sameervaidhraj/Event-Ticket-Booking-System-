@@ -126,6 +126,8 @@ def delete_event(event_id: int, db: Session = Depends(get_db), _: User = Depends
     event = db.get(Event, event_id)
     if not event:
         raise HTTPException(404, "Event not found")
+    if db.query(Booking).filter(Booking.event_id == event_id).first():
+        raise HTTPException(409, "Events with booking history cannot be deleted")
     db.delete(event)
     db.commit()
 

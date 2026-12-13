@@ -55,4 +55,8 @@ The app is now committed in two commits: one defining the booking rules and a se
 
 The repository is clean and both commits carry the required co-author trailer. Since the assessment accepts a Git bundle as a deliverable, I’m generating and verifying one locally so you have a submission artifact without publishing the repository.
 
+**Assistant**
+
+I caught one data-integrity edge case during the final review: deleting an event with bookings would have failed at the database level. I added a clear `409` response for events with booking history and confirmed that unbooked events can still be deleted; all seven tests now pass.
+
 ---
