@@ -102,6 +102,19 @@ def test_admin_can_update_event_and_add_seats(client):
     assert seats.json()["seats_available"] == 17
 
 
+def test_event_with_booking_history_cannot_be_deleted(client):
+    admin = user(client)
+    created = event(client, admin)
+    attendee = user(client, "delete-test@example.com", role="user")
+    booked = client.post(f"/api/events/{created['id']}/book", json={"tickets": 1}, headers=attendee)
+    assert booked.status_code == 201
+    blocked = client.delete(f"/api/events/{created['id']}", headers=admin)
+    assert blocked.status_code == 409
+    assert blocked.json()["detail"] == "Events with booking history cannot be deleted"
+    fresh = event(client, admin, code="EVT-TO-DELETE", name="Unbooked Event")
+    assert client.delete(f"/api/events/{fresh['id']}", headers=admin).status_code == 204
+
+
 def test_past_event_cannot_be_booked(client):
     admin = user(client)
     past = event(client, admin, code="EVT-PAST", name="Yesterday's Show", starts_at=(datetime.now(timezone.utc) - timedelta(days=1)).isoformat())
